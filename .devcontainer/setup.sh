@@ -10,6 +10,9 @@ if [ ! -d "$HOME/.sdkman" ]; then
 fi
 
 # Load SDKMAN in this non-interactive setup shell.
+# SDKMAN initialization expects some optional shell variables to be unset.
+# Temporarily disable Bash nounset while loading and using SDKMAN.
+set +u
 source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 # Resolve real SDKMAN identifiers (for example 17.0.x-tem), not major aliases.
@@ -26,6 +29,7 @@ fi
 
 sdk install java "$JDK17_VERSION"
 sdk install java "$JDK25_VERSION"
+set -u
 
 JDK17_HOME="$HOME/.sdkman/candidates/java/$JDK17_VERSION"
 JDK25_HOME="$HOME/.sdkman/candidates/java/$JDK25_VERSION"
