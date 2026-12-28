@@ -20,9 +20,5 @@
         "ms-python.python"
       ]
     }
-  },
-  "remoteEnv": {
-    "JDK17_HOME": "${localEnv:HOME}/.sdkman/candidates/java/17-tem",
-    "JDK25_HOME": "${localEnv:HOME}/.sdkman/candidates/java/25-tem"
   }
 }
