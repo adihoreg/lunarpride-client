@@ -36,9 +36,11 @@ Our goal is to build an independent client with its own identity, interface, and
 
 ## 🎮 Playing the game
 
-The public GitHub Pages site contains the Lunarpride website only; it does not include a playable Minecraft runtime. The original WebCraft build instructions require a local Minecraft 26.3 installation and explicitly say not to host a generated build for other people because it contains Mojang's game. Keep generated `site/` and game files out of this public repository.
+The **Play** button opens the private Codespaces runtime on port 8262. The Codespace must be running and the personal `site/` build must already exist. The dev container starts the server automatically after it starts; after adding this configuration, rebuild the existing Codespace once so the new startup command is applied.
 
-For the technical build process, see the upstream [WebCraft README](https://github.com/chiikabu/webcraft#build). Lunarpride's own browser interface can continue to be developed separately.
+The forwarded port is private by default and requires the Codespace owner to authenticate with GitHub. Do not change it to public. Keep generated `site/` and game files out of this repository: the upstream WebCraft build instructions say the output contains Mojang's game and must not be hosted for other people.
+
+See the upstream [WebCraft README](https://github.com/chiikabu/webcraft#build) for the build requirements.
 
 ## 📜 Credits & License
 
