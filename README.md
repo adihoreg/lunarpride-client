@@ -34,6 +34,12 @@ Our goal is to build an independent client with its own identity, interface, and
 | Base Project | WebCraft |
 | Status | In Development |
 
+## 🎮 Playing the game
+
+The public GitHub Pages site contains the Lunarpride website only; it does not include a playable Minecraft runtime. The original WebCraft build instructions require a local Minecraft 26.3 installation and explicitly say not to host a generated build for other people because it contains Mojang's game. Keep generated `site/` and game files out of this public repository.
+
+For the technical build process, see the upstream [WebCraft README](https://github.com/chiikabu/webcraft#build). Lunarpride's own browser interface can continue to be developed separately.
+
 ## 📜 Credits & License
 
 Lunarpride Client is based on the WebCraft project by its original developers.
