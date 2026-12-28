@@ -20,5 +20,15 @@
         "ms-python.python"
       ]
     }
-  }
+  },
+  "forwardPorts": [
+    8262
+  ],
+  "portsAttributes": {
+    "8262": {
+      "label": "Lunarpride Client 26.3",
+      "onAutoForward": "silent"
+    }
+  },
+  "postStartCommand": "bash .devcontainer/start-runtime.sh"
 }
