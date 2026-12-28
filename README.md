@@ -18,7 +18,7 @@ Lunarpride Client is an independent Minecraft web client project based on the We
 
 ## 🛠️ Development
 
-The GitHub Pages site is a launcher shell; the game runtime is self-hosted separately. See [private runtime hosting](docs/SELF-HOSTING.md) before running a personal build.
+The GitHub Pages site contains the Lunarpride interface only. The playable runtime is not included in the public website.
 
 Lunarpride Client is currently under development.
 
