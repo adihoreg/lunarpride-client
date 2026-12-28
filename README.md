@@ -36,11 +36,11 @@ Our goal is to build an independent client with its own identity, interface, and
 
 ## 🎮 Playing the game
 
-The **Play** button opens the private Codespaces runtime on port 8262. The Codespace must be running and the personal `site/` build must already exist. The dev container starts the server automatically after it starts; after adding this configuration, rebuild the existing Codespace once so the new startup command is applied.
+The **Play** button opens your GitHub Codespaces list. Open the existing Lunarpride Codespace; its private port 8262 is configured to start the game server from your personal `site/` build and open the game page automatically.
 
-The forwarded port is private by default and requires the Codespace owner to authenticate with GitHub. Do not change it to public. Keep generated `site/` and game files out of this repository: the upstream WebCraft build instructions say the output contains Mojang's game and must not be hosted for other people.
+The first time after this configuration change, rebuild the existing Codespace once so the startup command and port forwarding settings are applied. If the Codespace is stopped later, start it again from the Codespaces list. The forwarded port remains private and requires the Codespace owner to authenticate with GitHub.
 
-See the upstream [WebCraft README](https://github.com/chiikabu/webcraft#build) for the build requirements.
+Keep generated `site/` and game files out of this public repository: the upstream WebCraft build instructions say the output contains Mojang's game and must not be hosted for other people. See the upstream [WebCraft README](https://github.com/chiikabu/webcraft#build) for build requirements.
 
 ## 📜 Credits & License
 
