@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d"><title>Lunarpride · Browser Check</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#273454,#0b0e16 70%);color:#f4f6ff;padding:24px;display:grid;place-items:center}
+main{width:min(720px,100%);border:1px solid #64739a66;background:#151d2df2;border-radius:16px;padding:clamp(20px,5vw,38px);box-shadow:0 20px 70px #0008}
+h1{margin:0 0 8px;font-size:clamp(27px,5vw,40px)}p{color:#bac4dc;line-height:1.6}
+ul{list-style:none;padding:0;margin:24px 0;display:grid;gap:10px}
+li{display:flex;justify-content:space-between;gap:16px;padding:14px;border:1px solid #ffffff20;border-radius:9px;background:#ffffff08}
+small{color:#9eaccb}.state{font-weight:700}.ok{color:#8ee0a7}.warn{color:#f0c878}.bad{color:#ff9696}
+a,button{display:inline-block;border:1px solid #8796ba66;background:#3c4c70;color:white;padding:11px 16px;border-radius:7px;text-decoration:none;font:inherit;cursor:pointer}
+.note{font-size:13px;border-left:3px solid #e7bd67;padding-left:12px}
+</style></head>
+<body><main>
+<small>LUNARPRIDE CLIENT · DIAGNOSTIK</small>
+<h1>Pemeriksaan browser</h1>
+<p>Halaman ini mengecek fitur browser yang dibutuhkan untuk eksperimen client web. Lulus tes <b>belum berarti Minecraft sudah bisa dimainkan</b>.</p>
+<ul id="checks"><li>Memeriksa browser…</li></ul>
+<p class="note">Status game saat ini: build Minecraft 26.3 belum dipasang di halaman publik. Jangan masukkan password atau token akun Microsoft di halaman ini.</p>
+<a href="./">Kembali</a> <button id="again" type="button">Periksa lagi</button>
+</main>
+<script>
+const checks=document.getElementById('checks');
+function run(){
+ const canvas=document.createElement('canvas');
+ const gl=canvas.getContext('webgl2');
+ const tests=[
+  ['WebAssembly',typeof WebAssembly!=='undefined','Runtime WASM tersedia'],
+  ['WebGL 2',!!gl,'Diperlukan oleh jalur grafis WebGL'],
+  ['WebGPU',!!navigator.gpu,'Dukungan grafis WebGPU (opsional)'],
+  ['Penyimpanan lokal',(()=>{try{const k='lp-test';localStorage.setItem(k,'1');localStorage.removeItem(k);return true}catch(e){return false}})(),'Dipakai untuk preferensi browser'],
+  ['SharedArrayBuffer',typeof SharedArrayBuffer!=='undefined','Fitur multi-thread tertentu; bisa bergantung header keamanan'],
+  ['Isolasi lintas-origin',self.crossOriginIsolated===true,'Diperlukan untuk beberapa fitur multi-thread']
+ ];
+ checks.replaceChildren();
+ for(const [name,ok,detail] of tests){
+  const li=document.createElement('li'),label=document.createElement('span'),state=document.createElement('span');
+  label.innerHTML='<b></b><br><small></small>';label.querySelector('b').textContent=name;label.querySelector('small').textContent=detail;
+  state.className='state '+(ok?'ok':(name==='WebGPU'?'warn':'bad'));
+  state.textContent=ok?'TERSEDIA':(name==='WebGPU'?'OPSIONAL':'TIDAK ADA');
+  li.append(label,state);checks.append(li);
+ }
+}
+document.getElementById('again').addEventListener('click',run);run();
+</script></body></html>
