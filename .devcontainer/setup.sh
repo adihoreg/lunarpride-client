@@ -13,11 +13,11 @@ fi
 set +u
 source "$HOME/.sdkman/bin/sdkman-init.sh"
 
-# Use Amazon Corretto releases confirmed in the user's SDKMAN catalogue.
-# Keep the lookup tolerant so a missing match prints a useful error below.
+# SDKMAN identifiers can contain different numbers of version components.
+# Match all numeric components before the Amazon Corretto suffix.
 AVAILABLE_JDKS="$(sdk list java 2>/dev/null)"
-JDK17_VERSION="$(printf '%s\n' "$AVAILABLE_JDKS" | grep -oE '17\.[0-9]+\.[0-9]+\.[0-9]+-amzn' | sort -Vu | tail -n 1 || true)"
-JDK25_VERSION="$(printf '%s\n' "$AVAILABLE_JDKS" | grep -oE '25\.[0-9]+\.[0-9]+\.[0-9]+-amzn' | sort -Vu | tail -n 1 || true)"
+JDK17_VERSION="$(printf '%s\n' "$AVAILABLE_JDKS" | grep -oE '17\.[0-9]+(\.[0-9]+)+-amzn' | sort -Vu | tail -n 1 || true)"
+JDK25_VERSION="$(printf '%s\n' "$AVAILABLE_JDKS" | grep -oE '25\.[0-9]+(\.[0-9]+)+-amzn' | sort -Vu | tail -n 1 || true)"
 
 if [ -z "$JDK17_VERSION" ] || [ -z "$JDK25_VERSION" ]; then
   echo "SDKMAN could not find Amazon Corretto JDK 17 and JDK 25." >&2
